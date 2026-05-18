@@ -27,18 +27,29 @@
   padding: 0;
 }
 
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+  position: relative;
+}
+
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 body {
   font-family: 'Tajawal', 'Cairo', sans-serif;
   background: var(--cream);
   color: var(--text-dark);
-  overflow-x: hidden;
   direction: rtl;
   line-height: 1.8;
+}
+
+section {
+  position: relative;
+  width: 100%;
+  overflow: hidden !important;
 }
 
 /* Helper Utilities */
@@ -275,6 +286,9 @@ body {
   background: url('/Css/1.jpeg') no-repeat center center;
   background-size: cover;
   padding-top: 100px;
+  position: relative;
+  overflow: hidden !important;
+  width: 100%;
 }
 
 .hero-overlay {
@@ -898,33 +912,194 @@ body {
   transform: scale(1.05);
 }
 
-/* RESPONSIVE STYLING */
+/* RESPONSIVE STYLING & MEDIA QUERIES FOR ALL MOBILE PHONES */
+
+@media (max-width: 1199px) {
+  .hero-title {
+    font-size: 3.2rem;
+  }
+}
+
 @media (max-width: 991px) {
+  /* Mobile Glassmorphic Navbar Menu */
+  .navbar-collapse {
+    background: rgba(45, 29, 15, 0.96) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1.5px solid rgba(201, 150, 59, 0.25);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: fadeInSlide 0.3s ease-out;
+  }
+  
+  @keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-link {
+    padding: 12px 20px !important;
+    border-bottom: 1px solid rgba(201, 150, 59, 0.1);
+    color: var(--white) !important;
+  }
+
+  .nav-link:last-child {
+    border-bottom: none;
+  }
+
+  .nav-link::after {
+    display: none; /* Hide desktop hover line */
+  }
+
+  .nav-link:hover {
+    color: var(--gold-light) !important;
+    background: rgba(201, 150, 59, 0.05);
+    border-radius: 8px;
+    padding-right: 25px !important; /* Slide-in effect for RTL */
+  }
+
+  .nav-cta-btn {
+    margin-top: 15px;
+    width: 100%;
+  }
+
+  .nav-cta-btn .btn {
+    width: 100%;
+    padding: 12px !important;
+    text-align: center;
+  }
+
+  /* General Hero Adjustments */
+  .hero-section {
+    padding: 140px 0 80px 0 !important;
+    height: auto !important;
+    min-height: auto !important;
+  }
+
   .hero-title {
     font-size: 2.8rem;
   }
+
   .about-badge {
+    position: relative;
+    top: 0;
     right: 0;
+    margin-top: 20px;
+    width: 100%;
   }
 }
 
 @media (max-width: 767px) {
+  /* General Spacing */
+  section {
+    padding: 60px 0 !important;
+  }
+
+  .section-title {
+    font-size: 2rem !important;
+  }
+
+  /* Hero Section */
   .hero-title {
     font-size: 2.2rem;
   }
+  
   .hero-subtitle {
     font-size: 1.05rem;
   }
+
+  .floating-bed-icon {
+    display: none !important; /* Hide floating beds on mobile to prevent overlapping */
+  }
+
+  /* Map Overlay Card */
   .map-card-overlay {
     bottom: 10px;
     right: 10px;
     width: calc(100% - 20px);
+    position: relative;
+    margin-top: -30px;
+    box-shadow: var(--shadow-md);
   }
+
+  /* Floating Sticky WhatsApp Button */
   .floating-whatsapp-btn {
     bottom: 20px;
     left: 20px;
     width: 55px;
     height: 55px;
     font-size: 1.8rem;
+  }
+
+  /* Budget Calculator results box */
+  .calculator-result-box {
+    padding: 25px 20px !important;
+    margin-top: 25px;
+    border-radius: 16px !important;
+  }
+
+  .calculated-price {
+    font-size: 2.2rem !important;
+  }
+
+  /* Lightbox Modal */
+  .lightbox-media-container img, 
+  .lightbox-media-container video {
+    max-height: 50vh !important;
+  }
+
+  .modal-body {
+    padding: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extremely Small Mobile Screens (iPhone SE, etc.) */
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem !important;
+  }
+
+  .section-badge {
+    font-size: 0.75rem !important;
+    padding: 4px 10px !important;
+  }
+
+  /* Stats numbers */
+  .stat-number {
+    font-size: 2rem !important;
+  }
+
+  .stat-card {
+    padding: 20px 15px !important;
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: 20px 15px !important;
+  }
+
+  /* Accordion Headers */
+  .accordion-button {
+    font-size: 0.9rem !important;
+    padding: 12px 10px !important;
+  }
+
+  /* Gallery Detail Padding */
+  .gallery-details {
+    padding: 15px !important;
+  }
+
+  .gallery-title {
+    font-size: 1rem !important;
   }
 }
