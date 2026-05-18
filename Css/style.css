@@ -411,21 +411,35 @@ section {
 /* ── 5. ABOUT US SECTION ── */
 .about-image-wrapper {
   padding: 15px;
+  max-width: 75%;
+  margin: 0 auto;
 }
 
 .image-border {
   position: absolute;
-  inset: 0;
-  border: 4px solid var(--gold);
-  transform: translate(15px, 15px);
-  border-radius: 30px;
+  top: 15px;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  border: 3px solid var(--gold);
+  transform: translate(-15px, 15px); /* Elegant leftward shift for RTL layout balance */
+  border-radius: 2rem; /* Matches Bootstrap's .rounded-5 exactly */
   z-index: 0;
+  opacity: 0.8;
 }
 
 .about-badge {
   top: -20px;
   right: -20px;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  background-color: var(--brown-dark) !important;
+  border: 2px solid var(--gold) !important;
+  color: var(--white) !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  box-shadow: 0 10px 30px rgba(61, 43, 26, 0.3) !important;
+}
+
+.about-badge h4 {
+  color: var(--gold-light) !important;
 }
 
 .animate-bounce {
