@@ -162,7 +162,7 @@ const galleryData = [
     category: "custom",
     title: "غرفة نوم رويال كلاسيك زان",
     desc: "غرفة نوم تفصيل ملكي فخم مصنعة بالكامل من خشب الزان الألماني الصلب المحفور يدوياً بدهانات ذهبية براقة ورأس سرير مبطن بالشمواه الفاخر.",
-    price: "4500 ريال"
+    price: "4000 ريال"
   },
   {
     id: 3,
@@ -180,7 +180,7 @@ const galleryData = [
     category: "custom",
     title: "غرفة نوم نيو كلاسيك بتفصيل خاص",
     desc: "تنسيق متناسق وجميل يجمع بين بساطة المودرن وفخامة الكلاسيك، خشب سويدي طبيعي متين مع قشرة سنديان تايلاندية مقاومة للخدش.",
-    price: "4200 ريال"
+    price: "4000 ريال"
   },
   {
     id: 5,
@@ -198,7 +198,7 @@ const galleryData = [
     category: "custom",
     title: "سرير كابوتونيه وتفصيل مخملي",
     desc: "سرير تفصيل فخم برأس سرير مرتفع مبطن بأفضل أنواع الأقمشة المخملية الطاردة للأتربة والمنجدة يدوياً، مع كومودينو مدمج وشواحن لاسلكية.",
-    price: "4100 ريال"
+    price: "4000 ريال"
   },
   {
     id: 7,
@@ -234,7 +234,7 @@ const galleryData = [
     category: "custom",
     title: "غرفة نوم قصر الزان الرمادي",
     desc: "غرفة نوم تفصيل ملكي نادرة باللون الرمادي المعتق بدهانات فرن مقاومة تماماً للرطوبة والمياه، نجارة يدوية مبهرة مع ضمان 10 سنوات.",
-    price: "4500 ريال"
+    price: "4000 ريال"
   },
   {
     id: 11,
@@ -243,7 +243,7 @@ const galleryData = [
     category: "custom",
     title: "خزانة ملابس تفصيل ذكي مبتكر",
     desc: "خزانة ملابس تفصيل تفاعلي بأبواب زجاجية مضيئة وسحابات إيطالية صامتة، مقسمة داخلياً لترتيب الملابس الطويلة والقصيرة وحوامل الساعات والأحزمة.",
-    price: "4300 ريال"
+    price: "4000 ريال"
   },
   {
     id: 12,
@@ -261,7 +261,7 @@ const galleryData = [
     category: "custom",
     title: "غرفة نوم جولدن هارت بتفصيل خاص",
     desc: "تفصيل مخصص رائع يدمج خشب الزان بالخشب السويدي مع طلاء ذهبي فاخر، مصممة خصيصاً للمقبلين على الزواج بمقاسات تناسب الغرف الكبيرة.",
-    price: "4500 ريال"
+    price: "4000 ريال"
   },
   {
     id: 14,
@@ -279,7 +279,7 @@ const galleryData = [
     category: "custom",
     title: "غرفة نوم هارفارد الفندقية الفخمة",
     desc: "غرفة نوم ماستر بتصميم فندقي فخم للغاية وتفصيل مخصص من الخشب التايلاندي المغطى بقشرة البلوط الطبيعي ودهانات مطفية راقية.",
-    price: "4200 ريال"
+    price: "4000 ريال"
   },
   {
     id: 16,
@@ -297,7 +297,7 @@ const galleryData = [
     category: "custom",
     title: "غرفة نوم فكتوريا الملكية المحفورة",
     desc: "تفصيل كلاسيكي أصيل بنقوشات فيكتورية دقيقة من خشب الزان الألماني الصلب وبطلاء معتق مقاوم للحرارة وضمان ذهبي كامل.",
-    price: "4500 ريال"
+    price: "4000 ريال"
   },
   {
     id: 18,
@@ -466,7 +466,7 @@ window.openLightbox = openLightbox;
 
 /**
  * Initializes the room specifications and price calculator simulator.
- * Dynamically computes price ranges based on whether ready-made (min 1700) or custom (4000-4500) is chosen.
+ * Dynamically computes price ranges based on whether ready-made (min 1700) or custom (4000) is chosen.
  */
 function initCalculator() {
   const form = document.getElementById("bedRoomCalculatorForm");
@@ -476,7 +476,9 @@ function initCalculator() {
   const roomCustomRadio = document.getElementById("roomCustom");
   const woodTypeSelect = document.getElementById("woodType");
   const woodSelectionGroup = document.getElementById("woodSelectionGroup");
-  const bedSizeSelect = document.getElementById("bedSize");
+  const bedSizeInput = document.getElementById("bedSize");
+  const bedSizeBtnText = document.getElementById("bedSizeBtnText");
+  const bedOptionBtns = document.querySelectorAll(".bed-option-btn");
   const wardrobeSmall = document.getElementById("wardrobeSmall");
   const wardrobeMedium = document.getElementById("wardrobeMedium");
   const wardrobeLarge = document.getElementById("wardrobeLarge");
@@ -513,8 +515,8 @@ function initCalculator() {
       if (wardrobeLarge.checked) basePrice += 450;
 
       // Adjustments for bed frame sizing
-      if (bedSizeSelect.value === "single") basePrice -= 200;
-      if (bedSizeSelect.value === "royal") basePrice += 200;
+      if (bedSizeInput.value === "single") basePrice -= 200;
+      if (bedSizeInput.value === "royal") basePrice += 200;
 
       // Additional options
       if (addonLed.checked) basePrice += 100;
@@ -523,7 +525,7 @@ function initCalculator() {
       finalPrice = basePrice;
       priceNotice.textContent = "السعر التقديري يشمل التوصيل والتركيب المجاني الفوري بالرياض 🚚";
     } else {
-      // Baseline Custom-made bedroom starts at 4000 SAR up to 4500 SAR
+      // Baseline Custom-made bedroom starts at 4000 SAR
       let basePrice = 4000;
 
       // Premium hardwood additions
@@ -535,8 +537,8 @@ function initCalculator() {
       if (wardrobeLarge.checked) basePrice += 600;
 
       // Adjustments for custom bed frames
-      if (bedSizeSelect.value === "single") basePrice -= 400;
-      if (bedSizeSelect.value === "royal") basePrice += 350;
+      if (bedSizeInput.value === "single") basePrice -= 400;
+      if (bedSizeInput.value === "royal") basePrice += 350;
 
       // Custom hardware additions
       if (addonLed.checked) basePrice += 150;
@@ -554,7 +556,33 @@ function initCalculator() {
   roomReadyRadio.addEventListener("change", updateFormFields);
   roomCustomRadio.addEventListener("change", updateFormFields);
   woodTypeSelect.addEventListener("change", calculateBudget);
-  bedSizeSelect.addEventListener("change", calculateBudget);
+  // Handle Custom Modal Bed Size Selection
+  bedOptionBtns.forEach(btn => {
+    btn.addEventListener("click", function() {
+      // Update hidden input
+      bedSizeInput.value = this.getAttribute("data-value");
+      // Update button text
+      if (bedSizeBtnText) bedSizeBtnText.textContent = this.getAttribute("data-text");
+      
+      // Update active state
+      bedOptionBtns.forEach(b => {
+        b.classList.remove("btn-dark-brown", "text-gold", "active");
+        b.classList.add("btn-outline-dark-brown");
+      });
+      this.classList.remove("btn-outline-dark-brown");
+      this.classList.add("btn-dark-brown", "text-gold", "active");
+
+      // Trigger calculation
+      calculateBudget();
+
+      // Close offcanvas
+      const offcanvasEl = document.getElementById("bedSizeOffcanvas");
+      if (offcanvasEl) {
+        const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+        if (offcanvas) offcanvas.hide();
+      }
+    });
+  });
   wardrobeSmall.addEventListener("change", calculateBudget);
   wardrobeMedium.addEventListener("change", calculateBudget);
   wardrobeLarge.addEventListener("change", calculateBudget);
@@ -580,8 +608,8 @@ function initCalculator() {
     if (wardrobeLarge.checked) wardrobeText = "4 متر (كبير وضخم)";
 
     let bedSizeText = "سرير مزدوج / ماستر كينج (180 × 200 سم)";
-    if (bedSizeSelect.value === "single") bedSizeText = "سرير مفرد (120 × 200 سم)";
-    if (bedSizeSelect.value === "royal") bedSizeText = "سرير رويال ملكي ضخم (200 × 200 سم)";
+    if (bedSizeInput.value === "single") bedSizeText = "سرير مفرد (120 × 200 سم)";
+    if (bedSizeInput.value === "royal") bedSizeText = "سرير رويال ملكي ضخم (200 × 200 سم)";
 
     const addons = [];
     if (addonLed.checked) addons.push("إضاءات LED ذكية داخلية");
